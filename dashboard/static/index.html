@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Desk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%235b8def%22/%3E%3Cpath d=%22M16 6l10 10-10 10L6 16z%22 fill=%22white%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css">
+<script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header class="top">
+  <div class="brand">
+    <div class="logo">◆</div>
+    <div class="brand-name">The Desk</div>
+    <span class="tag paper" title="Fake money. Nothing here can touch a real account.">Paper money</span>
+  </div>
+
+  <div class="market" id="market">
+    <span class="dot"></span><span id="marketTxt">Loading…</span>
+    <span class="clock mono" id="nyClock"></span>
+  </div>
+
+  <div class="money">
+    <div><span class="lbl">Account</span><span class="val mono" id="kEquity">—</span></div>
+    <div><span class="lbl">Today</span><span class="val mono" id="kDay">—</span></div>
+    <div><span class="lbl">Open trades</span><span class="val mono" id="kOpen">—</span></div>
+  </div>
+
+  <div class="actions">
+    <div class="switch" id="modeSwitch">
+      <button data-mode="manual" title="Every trade waits for you to press Approve">I approve trades</button>
+      <button data-mode="auto" title="The desk places paper trades itself when every check passes">Desk trades itself</button>
+    </div>
+    <button class="btn ghost" id="btnScan" title="Run SCOUT → NEWS → CHART → SKEPTIC → SIZER now">Scan now</button>
+    <button class="btn stop" id="btnKill" title="Cancel the desk's orders, close the desk's trades, stop new entries">Stop everything</button>
+    <button class="btn ghost hidden" id="btnResume">Resume desk</button>
+  </div>
+</header>
+
+<div class="alert hidden" id="alert"></div>
+
+<!-- ============ DESK STATUS LINE ============ -->
+<div class="statusline" id="statusline">
+  <span class="pulse" id="pulse"></span>
+  <span id="statusTxt">Connecting to the desk…</span>
+</div>
+
+<main class="grid">
+  <!-- ============ LEFT ============ -->
+  <aside class="col left">
+    <section class="card mood" id="moodCard">
+      <div class="card-h">Market mood</div>
+      <div class="mood-word" id="moodWord">—</div>
+      <div class="mood-sub" id="moodSub"></div>
+    </section>
+
+    <section class="card watch">
+      <div class="card-h">
+        <span>Watchlist</span>
+        <button class="link" id="btnEditWatch">Edit</button>
+      </div>
+      <div id="watchList" class="watch-list"></div>
+      <div class="legend-mini"><span><i class="d flag"></i>moving now</span><span><i class="d pos"></i>in a trade</span></div>
+    </section>
+  </aside>
+
+  <!-- ============ CENTER ============ -->
+  <section class="col center">
+    <section class="card chart-card">
+      <div class="chart-head">
+        <div class="sym">
+          <input id="symInput" class="sym-input" value="NVDA" spellcheck="false" title="Type a ticker and press Enter">
+          <div class="sym-price"><span id="symPrice" class="mono">—</span> <span id="symChg" class="mono">—</span></div>
+        </div>
+        <div class="tf" id="tfSeg">
+          <button data-tf="5Min">5m</button><button data-tf="15Min">15m</button><button data-tf="30Min">30m</button>
+          <button data-tf="1Hour">1h</button><button data-tf="1Day">Day</button>
+        </div>
+        <div class="toggles" id="toggles">
+          <label title="9 / 21 / 50 period moving averages"><input type="checkbox" data-k="ema"> Averages</label>
+          <label title="Volume-weighted average price for the day"><input type="checkbox" data-k="vwap"> VWAP</label>
+          <label title="Support (green) and resistance (red) levels"><input type="checkbox" data-k="levels"> Levels</label>
+          <label title="RSI and MACD momentum panels"><input type="checkbox" data-k="osc"> RSI / MACD</label>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <div class="ohlc mono" id="ohlc"></div>
+        <div id="chartMain" class="chart-main"></div>
+      </div>
+      <div class="osc hidden" id="oscWrap">
+        <div class="osc-l mono">RSI</div><div id="chartRsi" class="chart-sub"></div>
+        <div class="osc-l mono">MACD</div><div id="chartMacd" class="chart-sub"></div>
+      </div>
+    </section>
+
+    <section class="card tabs-card">
+      <nav class="tabs" id="tabs">
+        <button data-tab="analysis">Analysis</button>
+        <button data-tab="trades">My trades <span class="n" id="nTrades"></span></button>
+        <button data-tab="ideas">Today's ideas <span class="n" id="nIdeas"></span></button>
+        <button data-tab="performance">Performance</button>
+        <button data-tab="settings">Settings</button>
+      </nav>
+      <div class="tab-body">
+        <div class="tab" id="tab-analysis"></div>
+        <div class="tab" id="tab-trades"></div>
+        <div class="tab" id="tab-ideas"></div>
+        <div class="tab" id="tab-performance"></div>
+        <div class="tab" id="tab-settings"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ RIGHT ============ -->
+  <aside class="col right">
+    <section class="card approvals">
+      <div class="card-h"><span>Waiting for your OK</span><span class="n" id="nAppr"></span></div>
+      <div id="approvalList" class="approval-list"></div>
+    </section>
+
+    <section class="card chat">
+      <div class="card-h">
+        <span>Desk chat</span>
+        <label class="mini"><input type="checkbox" id="chatAll"> show everything</label>
+      </div>
+      <div id="feedList" class="feed"></div>
+      <form id="feedForm" class="feed-form">
+        <input id="feedInput" placeholder="Leave a note for the desk…" autocomplete="off">
+        <button class="btn sm">Send</button>
+      </form>
+    </section>
+  </aside>
+</main>
+
+<div class="toasts" id="toasts"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

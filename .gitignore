@@ -1,0 +1,22 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Secrets: never commit real keys (.env.example is the template)
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Local state: journal, wallet, backtest cache, logs
+data/
+trader/state/
+*.db
+*.db-*
+
+# Tools
+/vendor/
+.playwright-mcp/
+.DS_Store
