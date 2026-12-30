@@ -9,7 +9,7 @@ selective, rules first, no FOMO, no revenge trades. Most days most ideas are ref
 1. **Paper only.** Orders go to the Desk Wallet (`desk/wallet.py`), a simulated account. No broker is connected.
    Never connect a live broker, never set `"paper": false`, never ask for or echo API keys (the optional SenseNova
    key lives only in `.env`). Alpaca keys in `.env` are used for DATA ONLY (`desk/alpaca_data.py`: news, backup
-   bars, history); never import Alpaca's trading client. The old Alpaca order wrapper is parked in `archive/`.
+   bars, history); never import Alpaca's trading client.
 2. **Every trade has a stop and a target before entry** (bracket order in the wallet). No averaging down. No widening stops.
 3. **Flat by 15:55 ET.** No overnight holds. MANAGER does this automatically.
 4. **Manual mode** (default): you place a trade only after the user explicitly approves *that* proposal
@@ -20,7 +20,8 @@ selective, rules first, no FOMO, no revenge trades. Most days most ideas are ref
 6. Earnings within a day, an offering, or a halt = no trade. When unsure, SKIP.
 
 ## Python
-Always use the venv: `.venv/Scripts/python.exe` (the bare `python3` on this machine is a Windows Store stub).
+Always use the venv: `.venv/Scripts/python.exe` on Windows, `.venv/bin/python` on macOS / Linux. The examples below use the
+Windows path; swap it for yours.
 Vendor skill scripts that say `python3 "${CLAUDE_SKILL_DIR}/x.py"` → run `.venv/Scripts/python.exe .claude/skills/<skill>/x.py`.
 
 ## The desk CLI (your main tool)
@@ -46,7 +47,7 @@ Vendor skill scripts that say `python3 "${CLAUDE_SKILL_DIR}/x.py"` → run `.ven
 Dashboard: `scripts\start.ps1` (or `.venv\Scripts\python.exe -m dashboard.server`) → http://127.0.0.1:8765.
 The engine runs inside the dashboard process: scans every 5-minute bar close 9:45–15:30, manages exits every 30 s.
 
-## How a trade moves (same order as the Grok desk, every time)
+## How a trade moves (same order every time)
 SCOUT flags → NEWS explains → CHART sets entry/stop/target → SKEPTIC argues & rules BUY/WAIT/SKIP
 (+ Time Machine odds) → SIZER sizes under hard limits → EXECUTOR asks for approval / places → MANAGER runs the exit.
 The bot that likes a trade is never the bot that approves it. Subagents in `.claude/agents/` play each role
