@@ -2,7 +2,7 @@
 
 **A six-role AI day-trading desk that researches, argues, sizes and manages intraday trades on a simulated paper wallet. Built with Python and Claude Code, and it runs on free market data.**
 
-![License: MIT](https://img.shields.io/badge/license-MIT-green) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue) ![Paper trading only](https://img.shields.io/badge/trading-paper%20only-orange) ![Data: free](https://img.shields.io/badge/data-free%20sources-lightgrey)
+[![Tests](https://github.com/junaidshah78/the-desk/actions/workflows/tests.yml/badge.svg)](https://github.com/junaidshah78/the-desk/actions/workflows/tests.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue) ![Paper trading only](https://img.shields.io/badge/trading-paper%20only-orange) ![Data: free](https://img.shields.io/badge/data-free%20sources-lightgrey) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 
 ![The Desk dashboard](docs/screenshots/dashboard.png)
 
@@ -70,7 +70,7 @@ cd the-desk
 
 # Windows: double-click scripts\start.bat
 # macOS / Linux:
-./scripts/start.sh
+bash scripts/start.sh
 ```
 
 The script creates a virtual environment, installs the requirements and opens **http://127.0.0.1:8765**.
@@ -164,6 +164,14 @@ python tests/test_lifecycle.py
 
 17 offline tests cover the money path with a scripted price feed: fill, breakeven, trailing stop, target, gapped stops, stop-beats-target, no-chase, unfilled-entry timeout, time stops, flat by the close, the kill switch, buying power, the paper-only lock, and a check that Alpaca is never used for orders.
 
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), which covers setup, the rules every change must keep, and good first contributions. Found a security problem? See [SECURITY.md](SECURITY.md).
+
+## Author
+
+Created and maintained by **Syed Junaid Shah** ([@junaidshah78](https://github.com/junaidshah78) · [LinkedIn](https://www.linkedin.com/in/syed-junaid-shah99)).
+
 ## Credits
 
 - The six-role design was inspired by a public "AI trading desk in one group chat" concept, rebuilt here from scratch.
@@ -172,8 +180,8 @@ python tests/test_lifecycle.py
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) © 2026 Syed Junaid Shah. You can use, change and share it, including commercially, as long as you keep the license notice. Bundled third-party skills keep their own copyright: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Disclaimer
 
-This is an education and research project, not financial advice. It is locked to paper trading: there is no live broker connection, and adding one would be a deliberate code change you make yourself. Paper and backtest results do not guarantee real results, and trading involves the risk of loss. If a strategy can't beat SPY on paper, real money won't fix it.
+This is an education and research project, not financial advice. The Desk engine and dashboard are locked to paper trading: they have no live broker connection, and adding one would be a deliberate code change you make yourself. One bundled third-party skill, `trader-broker`, explains how to connect Claude to an Alpaca account. The Desk does not use it, it defaults to paper, and you should leave it that way. Paper and backtest results do not guarantee real results, and trading involves the risk of loss. If a strategy can't beat SPY on paper, real money won't fix it.
